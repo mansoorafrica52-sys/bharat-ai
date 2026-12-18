@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#103b52">
+<meta name="description" content="Bharat AI — your everyday AI helper in English, Hindi and Gujarati.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Bharat AI</title>
+<style>
+:root{--navy:#103b52;--teal:#167d91;--bg:#f4f7f9;--ink:#152b36;--muted:#657781}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+header{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:white;position:sticky;top:0;z-index:2;border-bottom:1px solid #e8eef1}
+.brand{font-weight:800;font-size:20px;color:var(--navy)}select,button,textarea{font:inherit}
+select{border:1px solid #dbe4e8;border-radius:10px;padding:8px;background:white}
+main{max-width:760px;margin:auto;padding:18px}
+.hero{background:linear-gradient(135deg,var(--navy),var(--teal));color:white;padding:24px;border-radius:24px;box-shadow:0 10px 28px #103b5220}
+.pill{display:inline-block;background:#ffffff25;padding:6px 10px;border-radius:20px;font-size:11px;font-weight:800;letter-spacing:.5px}
+h1{font-size:26px;line-height:1.2;margin:16px 0 8px}.hero p{color:#d9eaf0;line-height:1.5;margin:0}
+.primary{border:0;background:white;color:var(--navy);padding:12px 16px;border-radius:13px;font-weight:750;margin-top:18px;cursor:pointer}
+h2{font-size:19px;margin:26px 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tool{background:white;border:1px solid #e5ecef;border-radius:18px;padding:16px;min-height:126px;text-align:left;cursor:pointer;color:var(--ink)}
+.tool .ico{font-size:25px}.tool strong{display:block;margin:10px 0 4px}.tool small{color:var(--muted);line-height:1.35}
+.note{font-size:12px;color:var(--muted);text-align:center;margin:22px 0}
+.panel{display:none;background:white;border:1px solid #e4ecef;border-radius:20px;padding:16px;margin-top:16px}
+.panel.active{display:block}.panel h2{margin:0 0 8px}
+textarea{width:100%;min-height:110px;border:1px solid #dbe4e8;border-radius:13px;padding:12px;resize:vertical}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.actions button{border:0;border-radius:12px;padding:11px 14px;background:var(--navy);color:white;font-weight:700;cursor:pointer}
+.actions .secondary{background:#eaf1f4;color:var(--navy)}
+#output{white-space:pre-wrap;line-height:1.5;background:#f3f7f8;padding:13px;border-radius:12px;margin-top:12px;min-height:48px}
+footer{font-size:12px;text-align:center;color:var(--muted);padding:18px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="brand">✦ Bharat AI</div>
+<select id="language" aria-label="Choose language"><option>English</option><option>हिन्दी</option><option>ગુજરાતી</option></select></header>
+<main>
+<section class="hero">
+<span class="pill">FREE AI ASSISTANT</span>
+<h1 id="greeting">Hello! How can I help you today?</h1>
+<p id="sub">Write, learn, translate and get things done in your language.</p>
+<button class="primary" onclick="openTool('AI Assistant')">Start chatting →</button>
+</section>
+<h2>Explore AI tools</h2>
+<section class="grid" id="tools">
+<button class="tool" onclick="openTool('WhatsApp Message')"><span class="ico">💬</span><strong>WhatsApp Message</strong><small>Write messages for any situation</small></button>
+<button class="tool" onclick="openTool('Translate')"><span class="ico">🌐</span><strong>Translate</strong><small>English, Hindi and Gujarati</small></button>
+<button class="tool" onclick="openTool('Resume Builder')"><span class="ico">📄</span><strong>Resume Builder</strong><small>Create a professional resume</small></button>
+<button class="tool" onclick="openTool('Study Helper')"><span class="ico">🎓</span><strong>Study Helper</strong><small>Understand topics simply</small></button>
+<button class="tool" onclick="openTool('Business Ideas')"><span class="ico">💡</span><strong>Business Ideas</strong><small>Explore business opportunities</small></button>
+<button class="tool" onclick="openTool('Explain a Document')"><span class="ico">🗂️</span><strong>Explain a Document</strong><small>Understand text in plain language</small></button>
+</section>
+<section class="panel" id="panel">
+<h2 id="toolTitle">AI Assistant</h2>
+<p style="color:var(--muted);font-size:13px">Describe what you need. The live AI connection will be added in the next development stage.</p>
+<textarea id="prompt" placeholder="Type your question or paste text here..."></textarea>
+<div class="actions"><button onclick="demoReply()">Try sample</button><button class="secondary" onclick="sharePrompt()">Share</button><button class="secondary" onclick="closeTool()">Close</button></div>
+<div id="output">Your result will appear here when the AI service is connected.</div>
+</section>
+<p class="note">Bharat AI • Built for everyday India</p>
+</main>
+<footer>Prototype preview. AI responses and advertising are not connected yet.</footer>
+<script>
+const lang=document.getElementById('language');
+lang.addEventListener('change',()=>{
+ const v=lang.value;
+ document.getElementById('greeting').textContent=v==='हिन्दी'?'नमस्ते! आज मैं आपकी क्या मदद करूँ?':v==='ગુજરાતી'?'નમસ્તે! આજે હું તમારી કેવી રીતે મદદ કરું?':'Hello! How can I help you today?';
+ document.getElementById('sub').textContent=v==='हिन्दी'?'अपनी भाषा में लिखें, सीखें और अनुवाद करें।':v==='ગુજરાતી'?'તમારી ભાષામાં લખો, શીખો અને અનુવાદ કરો.':'Write, learn, translate and get things done in your language.';
+});
+function openTool(name){document.getElementById('toolTitle').textContent=name;document.getElementById('panel').classList.add('active');document.getElementById('output').textContent='Your result will appear here when the AI service is connected.';document.getElementById('panel').scrollIntoView({behavior:'smooth'});}
+function closeTool(){document.getElementById('panel').classList.remove('active')}
+function demoReply(){const p=document.getElementById('prompt').value.trim();document.getElementById('output').textContent=p?'Demo only: Your request has been captured. Live AI is not connected yet.':'Please type a request first.';}
+async function sharePrompt(){const p=document.getElementById('prompt').value;if(navigator.share){try{await navigator.share({title:'Bharat AI request',text:p})}catch(e){}}else{await navigator.clipboard.writeText(p);alert('Copied')}}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body></html>
